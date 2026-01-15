@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fan Control</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  text-align:center;
+  margin-top:40px;
+}
+
+/* FAN CASING */
+.fan-wrap{
+  width:220px;
+  height:220px;
+  margin:20px auto;
+  border-radius:50%;
+  background:radial-gradient(#ddd,#aaa);
+  box-shadow: inset 0 0 15px rgba(0,0,0,.4);
+  position:relative;
+}
+
+/* ROTOR */
+.rotor{
+  width:100%;
+  height:100%;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+.spin{
+  animation:spin .7s linear infinite;
+}
+
+@keyframes spin{
+  from{transform:translate(-50%,-50%) rotate(0deg);}
+  to{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+/* BLADE */
+.blade{
+  position:absolute;
+  width:90px;
+  height:26px;
+  top:50%;
+  left:50%;
+  transform-origin:0% 50%;   /* 🔑 anchor at hub */
+  background:linear-gradient(to right,#555,#999);
+  border-radius:0 40px 40px 0;
+  box-shadow: inset -2px -2px 6px rgba(0,0,0,.4);
+}
+
+/* 3 BLADES ONLY */
+.b1{ transform:translate(0,-50%) rotate(0deg); }
+.b2{ transform:translate(0,-50%) rotate(120deg); }
+.b3{ transform:translate(0,-50%) rotate(240deg); }
+
+/* HUB */
+.hub{
+  width:28px;
+  height:28px;
+  background:radial-gradient(#444,#111);
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 6px rgba(0,0,0,.6);
+  z-index:10;
+}
+
+/* BUTTONS */
+button{
+  width:140px;
+  height:55px;
+  font-size:18px;
+  margin:10px;
+  border:none;
+  border-radius:6px;
+  background:#333;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h2>ESP8266 Fan Control</h2>
+<p>Status: <b id="status">OFF</b></p>
+
+<div class="fan-wrap">
+  <div id="rotor" class="rotor">
+    <div class="blade b1"></div>
+    <div class="blade b2"></div>
+    <div class="blade b3"></div>
+  </div>
+  <div class="hub"></div>
+</div>
+
+<button onclick="fanOn()">ON</button>
+<button onclick="fanOff()">OFF</button>
+<button onclick="update()">UPDATE</button>
+
+<script>
+function fanOn(){
+  document.getElementById("rotor").classList.add("spin");
+  document.getElementById("status").innerText="ON";
+}
+function fanOff(){
+  document.getElementById("rotor").classList.remove("spin");
+  document.getElementById("status").innerText="OFF";
+}
+
+function update(){
+  window.location.href = "/update";
+}
+</script>
+
+</body>
+</html>
