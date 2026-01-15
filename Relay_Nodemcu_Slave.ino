@@ -19,6 +19,10 @@
 #define RELAY_PIN D5
 #define LED_PIN D4 // active LOW
 
+// [WIFI] MAC: A8:48:FA:C0:A1:FB <- OWN MAC
+// [WIFI] MAC: 44:17:93:15:F0:CA <- MASTER MAC
+
+
 uint8_t masterMAC[] = {0x44, 0x17, 0x93, 0x15, 0xF0, 0xCA};
 
 /* ================= PROTOCOL ================= */
